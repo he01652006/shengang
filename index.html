@@ -310,7 +310,8 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clea
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const opts=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${e(x)}</option>`).join('');
 async function put(col,id,obj){if(db){try{await db.collection(col).doc(id).set(obj)}catch(err){toast('沒有儲存成功：'+(err.message||'權限不足'));throw err}}else{const a=S[col];if(Array.isArray(a)){const i=a.findIndex(x=>x.id===id);i>=0?a[i]={id,...obj}:a.push({id,...obj})}else a[id]=obj;render()}}
-async function pushMine(col,item){const d={...item,by:me};if(db){try{await db.collection(col).doc(item.id).set(d)}catch(err){toast('沒有儲存成功，請稍後再試');throw err}}else{S[col].push(d);render()}}
+function errText(err){const c=err?.code||'';if(me==='local'||c==='unauthenticated')return'還沒連上資料庫，請重新整理網頁後再試';if(c==='permission-denied')return'資料庫拒絕寫入（Firebase 規則可能還沒更新）';if(c==='unavailable'||!navigator.onLine)return'網路連線不穩，請稍後再試';return'沒有儲存成功（'+(c||err?.message||'未知原因')+'）'}
+async function pushMine(col,item){const d={...item,by:me};if(db){if(me==='local'){const e2=new Error('no auth');e2.code='unauthenticated';toast(errText(e2));throw e2}try{await db.collection(col).doc(item.id).set(d)}catch(err){console.error(col,err);toast(errText(err));throw err}}else{S[col].push(d);render()}}
 async function adminSet(col,id,ch){const it=S[col].find(x=>x.id===id);if(!it)return;if(db){try{const ref=db.collection(col).doc(id);ch?await ref.update(ch):await ref.delete()}catch(err){toast('只有管理員可以修改')}}else{S[col]=ch?S[col].map(x=>x.id===id?{...x,...ch}:x):S[col].filter(x=>x.id!==id);render()}}
 async function del(col,id){if(db)await db.collection(col).doc(id).delete();else{S[col]=S[col].filter(x=>x.id!==id);render()}}
 let ac;function beep(){try{ac=ac||new AudioContext();[0,.25,.5].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime+t);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)})}catch{}}
@@ -558,7 +559,7 @@ $('#eF').onsubmit=async ev=>{ev.preventDefault();formOk('e','');const once=eKind
  if(!once&&$('#eFq').value==='每月'){const md=+$('#eMd').value;if(!(md>=1&&md<=31)){formErr('e','eMd','每月幾號請填 1～31');return}}
  const x={id:uid(),title:$('#eT').value.trim().slice(0,60),kind:once?'單次':'固定',v:$('#eV').value,place:$('#eP').value.trim().slice(0,120),note:$('#eN').value.trim().slice(0,300),org:$('#eO').value.trim().slice(0,60),at:Date.now()};
  if(once){x.date=$('#eD').value;x.time=$('#eH').value}else{x.freq=$('#eFq').value;x.time=$('#eH2').value;if(x.freq==='每週')x.wd=$('#eWd').value;else x.md=String(+$('#eMd').value)}
- try{await pushMine('events',x)}catch{formErr('e','eT','新增失敗，請再試一次');return}
+ try{await pushMine('events',x)}catch(err){formErr('e','eT','新增失敗：'+errText(err));return}
  $('#eF').reset();eDef();eSync();eTab='進行中';renderCal();formOk('e','✓ 活動已新增');toast('活動已新增')};
 
 /* message to admin */
