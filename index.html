@@ -206,8 +206,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1
 <label>活動分類<span class="req">（必填，可複選，最多 3 個）</span></label><div id="eC" class="chk"></div>
 <label>活動類型<span class="req">（必填）</span></label>
 <div class="seg"><label><input type="radio" name="eK" value="單次" checked> 單次活動</label><label><input type="radio" name="eK" value="固定"> 固定活動</label></div>
-<div id="eOnce"><div style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="eD">日期<span class="req">（必填）</span></label><input id="eD" type="date"></div><div><label for="eH">時間<span class="req">（必填）</span></label><input id="eH" type="time" value="09:00"></div></div></div>
-<div id="eRep" style="display:none"><div style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="eFq">頻率</label><select id="eFq"><option>每週</option><option>每月</option></select></div><div id="eWdBox"><label for="eWd">星期幾</label><select id="eWd"><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option></select></div><div id="eMdBox" style="display:none"><label for="eMd">每月幾號</label><input id="eMd" type="number" min="1" max="31" value="1"></div></div><label for="eH2">時間<span class="req">（必填）</span></label><input id="eH2" type="time" value="09:00"></div>
+<div id="eOnce"><label for="eD">日期<span class="req">（必填）</span></label><input id="eD" type="date"></div>
+<div id="eRep" style="display:none"><div style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="eFq">頻率</label><select id="eFq"><option>每週</option><option>每月</option></select></div><div id="eWdBox"><label for="eWd">星期幾</label><select id="eWd"><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option></select></div><div id="eMdBox" style="display:none"><label for="eMd">每月幾號</label><input id="eMd" type="number" min="1" max="31" value="1"></div></div></div>
+<div style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="eH">開始時間<span class="req">（必填）</span></label><input id="eH" type="time" value="09:00"></div><div><label for="eE">結束時間<span class="req">（必填）</span></label><input id="eE" type="time" value="11:00"></div></div>
 <label for="eV">村莊<span class="req">（必填）</span></label><select id="eV"></select>
 <label for="eP">地點<span class="req">（必填）</span></label><input id="eP" maxlength="120" placeholder="例：大同社區活動中心">
 <label for="eN">活動說明<span class="mut">（選填）</span></label><textarea id="eN" rows="2" maxlength="300"></textarea>
@@ -470,7 +471,7 @@ const EDIT={
  repairs:()=>[['k','類型','select',optsOf('#fK')],['v','村','select',V],['place','地點','text',120],['note','說明','area',500]],
  comments:()=>[['text','留言內容','area',300]],
  progress:()=>[['text','進度內容','area',300]],
- events:()=>[['title','活動名稱','text',60],['cats','活動分類（最多 3 個）','multi',ECATS],['v','村莊','select',['全鄉',...V]],['place','地點','text',120],['date','日期（單次活動）','date',10],['time','時間','time',5],['note','活動說明','area',300],['org','主辦單位','text',60]],
+ events:()=>[['title','活動名稱','text',60],['cats','活動分類（最多 3 個）','multi',ECATS],['v','村莊','select',['全鄉',...V]],['place','地點','text',120],['date','日期（單次活動）','date',10],['time','開始時間','time',5],['end','結束時間','time',5],['note','活動說明','area',300],['org','主辦單位','text',60]],
  play:()=>[['place','地點','text',120],['date','日期','date',10],['time','時間','time',5],['age','孩子年齡','select',optsOf('#pAge')],['act','玩什麼','select',optsOf('#pAct')],['note','備註','text',200]]};
 const EDITNAME={events:'活動',shops:'店家',accidents:'事件通報',repairs:'維修通報',comments:'留言',progress:'管理員進度',play:'揪團'};
 function editItem(col,id){if(!owner)return;const it=(S[col]||[]).find(x=>x.id===id);if(!it)return;const fs=EDIT[col]();
@@ -549,9 +550,9 @@ function eNext(x){const t=(x.time||'00:00').split(':').map(Number),now=new Date(
  if(x.kind!=='固定'){return x.date?new Date(x.date+'T'+(x.time||'00:00')):null}
  if(x.freq==='每週'){const d=new Date(base);d.setDate(d.getDate()+((+x.wd-d.getDay()+7)%7));d.setHours(t[0],t[1]);return d}
  const md=+x.md||1,mk=(y,m)=>new Date(y,m,Math.min(md,new Date(y,m+1,0).getDate()),t[0],t[1]);let d=mk(now.getFullYear(),now.getMonth());if(d<base)d=mk(now.getFullYear(),now.getMonth()+1);return d}
-function eWhen(x){const n=eNext(x),f=d=>d?`${d.getMonth()+1}/${d.getDate()}（${WDN[d.getDay()]}）`:'';
- if(x.kind!=='固定')return `${f(n)} ${e(x.time||'')}`;
- return `${x.freq==='每週'?'每週'+WDN[+x.wd]:'每月 '+e(x.md)+' 日'} ${e(x.time||'')}<span class="mut" style="font-size:15px;font-weight:400">（下次 ${f(n)}）</span>`}
+function eWhen(x){const tm=e(x.time||'')+(x.end?'–'+e(x.end):''),n=eNext(x),f=d=>d?`${d.getMonth()+1}/${d.getDate()}（${WDN[d.getDay()]}）`:'';
+ if(x.kind!=='固定')return `${f(n)} ${tm}`;
+ return `${x.freq==='每週'?'每週'+WDN[+x.wd]:'每月 '+e(x.md)+' 日'} ${tm}<span class="mut" style="font-size:15px;font-weight:400">（下次 ${f(n)}）</span>`}
 const est=x=>x.st==='已完成'?'已完成':'進行中';
 function eCard(x){return`<div class="card fold${F('ev:'+x.id)}"><div class="fhead" data-fold="ev:${e(x.id)}"><div style="font-size:20px;font-weight:900">${eWhen(x)}</div><h3 style="margin:4px 0">${e(x.title)}</h3><div><span class="tag ${est(x)==='已完成'?'pdone':'pgo'}">${est(x)==='已完成'?'✓ 已完成':'進行中'}</span> ${catsOf(x).map(c=>`<span class="tag ecat">${e(c)}</span> `).join('')}<span class="tag">${x.kind==='固定'?'固定活動':'單次活動'}</span> <span class="tag">${x.v==='全鄉'?'全鄉':e(x.v)+'村'}</span></div></div><div class="fbody"><div>地點：${e(x.place)}</div>${x.org?`<div class="mut">主辦：${e(x.org)}</div>`:''}${x.note?`<div style="margin-top:4px">${e(x.note)}</div>`:''}<div class="mut" style="margin-top:4px">新增：${stamp(x.at)}</div>${owner?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="ghost" data-est="${est(x)==='已完成'?'進行中':'已完成'}" data-eid2="${e(x.id)}" style="min-height:36px">改為${est(x)==='已完成'?'進行中':'已完成'}</button><button class="ghost" data-edit="events" data-eid="${e(x.id)}" style="min-height:36px">編輯</button><button class="ghost" data-evdel="${e(x.id)}" style="min-height:36px">刪除</button></div>`:''}</div></div>`}
 function renderCal(){const all=S.events||[],cnt=t=>all.filter(x=>est(x)===t).length;
@@ -568,12 +569,14 @@ function renderCal(){const all=S.events||[],cnt=t=>all.filter(x=>est(x)===t).len
  const up=all.filter(x=>est(x)==='進行中').length;$('#calN').textContent=up?up+' 個活動進行中':'鄉內活動一次看'}
 $('#eByD').onclick=()=>{eBy='date';renderCal()};$('#eByV').onclick=()=>{eBy='vil';eSel='全部';renderCal()};$('#eByC').onclick=()=>{eBy='cat';eSel='全部';renderCal()};$('#eChips').onclick=ev=>{const b=ev.target.closest('[data-esel]');if(b){eSel=b.dataset.esel;renderCal()}};
 $('#eF').onsubmit=async ev=>{ev.preventDefault();formOk('e','');const once=eKind()==='單次';
- const need=[['eT','請填寫活動名稱'],...(once?[['eD','請選擇日期'],['eH','請選擇時間']]:[['eH2','請選擇時間']]),['eP','請填寫地點']];
+ const need=[['eT','請填寫活動名稱'],...(once?[['eD','請選擇日期']]:[]),['eH','請選擇開始時間'],['eE','請選擇結束時間'],['eP','請填寫地點']];
  for(const [k,m] of need){if(!$('#'+k).value.trim()){formErr('e',k,m);return}}
+ if($('#eE').value<=$('#eH').value){formErr('e','eE','結束時間要晚於開始時間');return}
  if(!once&&$('#eFq').value==='每月'){const md=+$('#eMd').value;if(!(md>=1&&md<=31)){formErr('e','eMd','每月幾號請填 1～31');return}}
  const cats=[...document.querySelectorAll('input[name=eCat]:checked')].map(i=>i.value).slice(0,3);if(!cats.length){formErr('e','eC','請至少選擇一個活動分類');return}
  const x={id:uid(),title:$('#eT').value.trim().slice(0,60),cats,cat:cats[0],kind:once?'單次':'固定',v:$('#eV').value,place:$('#eP').value.trim().slice(0,120),note:$('#eN').value.trim().slice(0,300),org:$('#eO').value.trim().slice(0,60),at:Date.now()};
- if(once){x.date=$('#eD').value;x.time=$('#eH').value}else{x.freq=$('#eFq').value;x.time=$('#eH2').value;if(x.freq==='每週')x.wd=$('#eWd').value;else x.md=String(+$('#eMd').value)}
+ x.end=$('#eE').value;
+ if(once){x.date=$('#eD').value;x.time=$('#eH').value}else{x.freq=$('#eFq').value;x.time=$('#eH').value;if(x.freq==='每週')x.wd=$('#eWd').value;else x.md=String(+$('#eMd').value)}
  try{await pushMine('events',x)}catch(err){formErr('e','eT','新增失敗：'+errText(err));return}
  $('#eF').reset();eDef();eSync();eTab='進行中';renderCal();formOk('e','✓ 活動已新增');toast('活動已新增')};
 
@@ -581,7 +584,7 @@ $('#eF').onsubmit=async ev=>{ev.preventDefault();formOk('e','');const once=eKind
 const TEL_BTN='<a class="btn ghostbtn" href="tel:0953699172" style="width:100%;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:transparent;color:var(--ink);border:1px solid var(--acc)">☎ 聯繫人員確認時間<span style="font-family:\'Geist Mono\',monospace;color:var(--acc)">0953-699-172</span></a>';
 [['eF','＋ 新增活動'],['cF','＋ 我要通報事件'],['fF','＋ 我要通報維修'],['pF','＋ 我要揪團'],['dF','＋ 我要叫外送'],['sF','＋ 推薦一家店']].forEach(([id,label])=>{const f=$('#'+id),w=document.createElement('div');f.parentNode.insertBefore(w,f);const b=document.createElement('button');b.type='button';b.className='addbtn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);w.append(b,f);if(id==='dF'){const t=document.createElement('template');t.innerHTML=TEL_BTN;w.insertBefore(t.content.firstChild,f)}
  const set=open=>{f.style.display=open?'':'none';b.textContent=open?'✕ 收起':label;b.classList.toggle('ghost',open);b.setAttribute('aria-expanded',open)};set(false);
- b.onclick=()=>{const open=f.style.display==='none';set(open);if(open)setTimeout(()=>{f.scrollIntoView({behavior:'smooth',block:'start'});f.querySelector('input:not([type=radio]),select,textarea')?.focus({preventScroll:true})},50)};
+ b.onclick=()=>{const open=f.style.display==='none';set(open);if(open){const m=f.querySelector('.fmsg.ok');if(m){m.textContent='';m.className='fmsg'}}if(open)setTimeout(()=>{f.scrollIntoView({behavior:'smooth',block:'start'});f.querySelector('input:not([type=radio]),select,textarea')?.focus({preventScroll:true})},50)};
  f.addEventListener('reset',()=>setTimeout(()=>{if(!f.querySelector('.fmsg.err')?.textContent)set(false)},0))});
 
 /* message to admin */
