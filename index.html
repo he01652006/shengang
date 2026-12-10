@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伸港鄉親生活網</title>
+<meta name="claude:search" content="給伸港鄉民用的手機生活網站：通報與查看車禍、通報路燈坑洞等維修、查鄉民代表與村長、找在地店家、叫付費外送、家長約小孩一起玩、發票對獎、看介紹與影片。海口村落與漁船插畫配海口藍，像一張村辦公處公佈欄。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 親切實用，像村辦公處的廣播加公佈欄
+   IDEA 黃色垃圾車＋海口公佈欄：每個功能是一張貼在板上的公告
+   PICTURE 首頁大幅：垃圾車開進海口村，旁邊是倒數
+   COLOUR 海口藍為底、垃圾車黃當重點、警示紅只給車禍
+   TYPE Noto Sans TC 900 標題 / 400 內文；LAYOUT 手機優先單欄，寬螢幕兩欄 */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0c1a20);--card:light-dark(#fff,#142830);--ink:light-dark(#13252b,#e9f1f1);--mut:light-dark(#5a6a6f,#9db1b5);--sea:light-dark(#0e4a5a,#0a3440);--sea2:light-dark(#d9ebee,#123a45);--sun:#ffc83a;--red:light-dark(#c8321f,#ff6b57);--line:light-dark(#e4e0d6,#22414b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h2{font-size:clamp(26px,5vw,36px);font-weight:900}h3{font-size:19px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--sea);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button.warn{background:var(--red)}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}.mut{color:var(--mut);font-size:14px}.sample{font-size:13px;color:var(--mut)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:14px max(5vw,16px) 0;position:sticky;top:0;z-index:5}
+header .t{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+header .t i{width:14px;height:14px;border-radius:50%;background:var(--sun);display:inline-block}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:700;background:rgba(255,255,255,.1)}
+nav a.on{background:var(--sun);color:#13252b}
+#demo{display:none;background:var(--sun);color:#13252b;font-size:14px;padding:8px max(5vw,16px)}
+</style>
+<header><div class="t"><i></i>伸港鄉親生活網<button id="adm" class="ghost" style="margin-inline-start:auto;min-height:36px;padding:0 12px;color:#fff;border-color:rgba(255,255,255,.4);font-size:14px">管理員登入</button></div>
+<nav id="nav"><a href="#home">首頁</a><a href="#crash">車禍通報</a><a href="#fix">維修通報</a><a href="#people">代表村長</a><a href="#shops">在地店家</a><a href="#deliver">外送</a><a href="#play">小孩玩伴</a><a href="#invoice">發票兌獎</a><a href="#about">介紹影片</a></nav></header>
+<div id="demo">示範模式：還沒接上資料庫，資料只存在這台裝置，重新整理就會消失。</div>
+
+<!-- HOME -->
+<style>
+.hero{background:var(--sea);color:#fff}
+.hero .wrap{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.count{font-size:clamp(48px,11vw,84px);font-weight:900;line-height:1;color:var(--sun);font-variant-numeric:tabular-nums}
+.hero select{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}.hero select option{color:#13252b}
+.truck{width:100%;height:auto;display:block}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);font-weight:900;font-size:17px}
+.tiles a span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section data-v="home">
+<div class="band hero"><div class="wrap">
+<div>
+<h1 style="font-size:clamp(32px,6vw,48px);font-weight:900">伸港鄉親生活網</h1>
+<p style="opacity:.9;margin:10px 0 18px">路況、維修、找代表村長、在地店家、跑腿外送、小孩玩伴、發票兌獎，鄉親每天用得到的都在這裡。</p>
+<div style="display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))">
+<a href="#crash" style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px;color:#fff;text-decoration:none"><div class="count" id="hCrash" style="font-size:44px">0</div>則車禍通報（24小時）</a>
+<a href="#fix" style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px;color:#fff;text-decoration:none"><div class="count" id="hFix" style="font-size:44px">0</div>件維修處理中</a>
+</div>
+</div>
+<svg class="truck" viewBox="0 0 520 300" role="img" aria-label="伸港海口村落與漁船">
+<rect x="0" y="0" width="520" height="300" fill="#0b3d4b"/><circle cx="430" cy="60" r="34" fill="#ffc83a" opacity=".25"/>
+<path d="M0 170 Q130 150 260 168 T520 160 V300 H0Z" fill="#0a3340"/>
+<g fill="#145a6b"><rect x="20" y="110" width="70" height="60"/><path d="M14 112 55 82 96 112Z"/><rect x="110" y="120" width="60" height="50"/><path d="M104 122 140 96 176 122Z"/><rect x="380" y="118" width="80" height="52"/><path d="M372 120 420 90 468 120Z"/></g>
+<g fill="#ffc83a" opacity=".7"><rect x="34" y="128" width="12" height="12"/><rect x="62" y="128" width="12" height="12"/><rect x="398" y="134" width="12" height="12"/></g>
+<rect x="0" y="222" width="520" height="78" fill="#1b6f82"/><g fill="none" stroke="#8fd0de" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M30 250q15-8 30 0t30 0"/><path d="M300 262q15-8 30 0t30 0"/><path d="M400 240q15-8 30 0t30 0"/><path d="M120 280q15-8 30 0t30 0"/></g>
+<g fill="#ffc83a"><path d="M150 218h120l-14 18h-92z"/><rect x="206" y="176" width="4" height="38"/><path d="M210 178l34 30h-34z" fill="#fff"/></g><g fill="#145a6b"><rect x="300" y="188" width="46" height="34" rx="3"/><path d="M296 190l27-20 27 20z"/></g>
+
+</svg>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="tiles">
+<a href="#crash" style="border-color:var(--red)">車禍通報<span id="crashN">附近即時狀況</span></a><a href="#fix">維修通報<span id="fixN">路燈、坑洞、水溝</span></a><a href="#people">代表村長<span>找誰服務</span></a><a href="#shops">在地店家<span>伸港人開的店</span></a><a href="#deliver">外送<span>幫你跑腿送到家</span></a><a href="#play">小孩玩伴<span>家長揪團放電</span></a><a href="#invoice">發票兌獎<span>輸入末三碼</span></a><a href="#about">介紹影片<span>認識伸港</span></a>
+</div>
+<h3 style="margin:26px 0 10px">最新車禍通報</h3><div id="homeCrash"></div>
+</div></div>
+</section>
+
+
+
+<!-- CRASH -->
+<style>.sos{background:var(--red);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700}.sos a{color:#fff}
+.alert{border-inline-start:6px solid var(--red)}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--sea2)}</style>
+<section data-v="crash" hidden><div class="band"><div class="wrap">
+<h2>車禍通報</h2>
+<div class="sos" style="margin:14px 0">有人受傷請先打 <a href="tel:119">119</a>（119），報案打 <a href="tel:110">110</a>（110）。這裡是提醒鄉親避開路段用的。</div>
+<div class="grid">
+<form id="cF" class="card"><h3>我要通報</h3>
+<label for="cV">村</label><select id="cV"></select>
+<label for="cP">地點</label><input id="cP" required placeholder="例：中興路與大同二街口">
+<label for="cK">狀況</label><select id="cK"><option>輕微擦撞</option><option>有人受傷</option><option>道路受阻，請改道</option><option>已處理完畢</option></select>
+<label for="cN">補充說明</label><textarea id="cN" rows="2" placeholder="車道封閉、往哪個方向塞"></textarea>
+<div class="picf"><label for="cPic">照片（最多 3 張）</label><input type="file" id="cPic" accept="image/*" multiple><div class="thumbs" id="cTh"></div></div><p class="mut">請勿拍攝或寫出傷者、車牌等個人資料。</p>
+<button style="width:100%">送出通報</button></form>
+<div><h3 style="margin-bottom:10px">24 小時內通報</h3><div id="cList" style="display:grid;gap:10px"></div></div>
+</div></div></div></section>
+
+<!-- FIX -->
+<section data-v="fix" hidden><div class="band"><div class="wrap">
+<h2>維修通報</h2><p class="mut">路燈不亮、路面坑洞、水溝堵塞、公園設施壞掉，通報後會轉給村長與鄉公所，並在這裡更新進度。</p>
+<div class="grid">
+<form id="fF" class="card"><h3>我要通報</h3>
+<label for="fK">類型</label><select id="fK"><option>路燈不亮</option><option>路面坑洞</option><option>水溝堵塞／積水</option><option>公園遊具損壞</option><option>自來水漏水</option><option>其他</option></select>
+<label for="fV">村</label><select id="fV"></select>
+<label for="fP">地點</label><input id="fP" required placeholder="例：溪底路 57 號前，電桿編號寫在桿子上">
+<label for="fN">說明</label><textarea id="fN" rows="3"></textarea>
+<div class="picf"><label for="fPic">照片（最多 3 張）</label><input type="file" id="fPic" accept="image/*" multiple><div class="thumbs" id="fTh"></div><p class="mut" style="margin:6px 0 0">請只拍損壞的地方，避免拍到車牌與人臉。</p></div><label for="fT">聯絡電話（選填，只有管理員看得到）</label><input id="fT" inputmode="tel">
+<button style="width:100%;margin-top:14px">送出通報</button></form>
+<div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="fTabs"></div><div id="fList" style="display:grid;gap:10px"></div></div>
+</div></div></div></section>
+
+<!-- PEOPLE -->
+<style>.rep{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rep span{background:var(--sea2);padding:6px 12px;border-radius:10px;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}</style>
+<section data-v="people" hidden><div class="band"><div class="wrap">
+<h2>鄉民代表與村長</h2>
+<p class="mut">下面是第21屆鄉民代表（任期到今年12月）。11/28選出的第22屆就職後，這裡要更新。</p>
+<div class="grid" id="reps" style="margin-top:14px"></div>
+<h3 style="margin:28px 0 8px">14 村村長</h3>
+<table class="stack"><thead><tr><th>村</th><th>村長</th><th>聯絡電話</th></tr></thead><tbody id="chiefs"></tbody></table>
+<div id="pEdit"></div>
+</div></div></section>
+
+<!-- SHOPS -->
+<section data-v="shops" hidden><div class="band"><div class="wrap">
+<h2>在地店家服務</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0" id="sCats"></div>
+<input id="sQ" placeholder="搜尋店名、服務、村" style="max-width:420px">
+<p class="sample" id="sSample">以下為示範店家，正式上線前請換成真的店。</p>
+<div class="grid" id="sList" style="margin-top:6px"></div>
+<form id="sF" class="card" style="margin-top:22px;max-width:560px"><h3>推薦一家店</h3><p class="mut">送出後由管理員審核再上架。</p>
+<label for="sN">店名</label><input id="sN" required><label for="sC">類別</label><select id="sC"></select>
+<label for="sV">村</label><select id="sV"></select><label for="sD">服務內容／營業時間</label><input id="sD" required><label for="sT">電話</label><input id="sT" inputmode="tel">
+<button style="margin-top:14px">送出推薦</button></form>
+<div id="sAdmin"></div>
+</div></div></section>
+
+<!-- DELIVER -->
+<style>.fee{font-size:44px;font-weight:900;color:var(--sea);font-variant-numeric:tabular-nums;line-height:1}:root[data-theme=dark] .fee,.fee{color:light-dark(#0e4a5a,#ffc83a)}</style>
+<section data-v="deliver" hidden><div class="band"><div class="wrap">
+<h2>外送跑腿（收費）</h2><p class="mut">買便當、拿藥、送東西給長輩，伸港鄉內都可以。</p>
+<div class="grid">
+<form id="dF" class="card">
+<label for="dName">稱呼</label><input id="dName" required placeholder="例：陳太太">
+<label for="dTel">電話</label><input id="dTel" required inputmode="tel">
+<label for="dFrom">去哪裡拿／買</label><input id="dFrom" required placeholder="例：新港村○○便當">
+<label for="dWhat">要什麼</label><textarea id="dWhat" rows="2" required></textarea>
+<label for="dTo">送到哪一村</label><select id="dTo"></select>
+<label for="dAddr">地址</label><input id="dAddr" required>
+<label for="dZone">取貨地點在</label><select id="dZone"><option value="0">同一村</option><option value="20">伸港鄉其他村</option><option value="90">和美、線西</option></select>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="dNight" style="width:22px;min-height:22px"> 晚上 8 點後</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="dHeavy" style="width:22px;min-height:22px"> 超過 5 公斤（米、飲料箱）</label>
+<button style="width:100%;margin-top:14px">送出訂單</button></form>
+<div class="card" style="align-self:start"><div class="mut">跑腿費</div><div class="fee" id="fee">NT$60</div><div id="feeWhy" class="mut" style="margin-top:6px"></div>
+<p class="sample">費率為示範：基本 60、跨村加 20、和美線西加 90、夜間加 30、重物加 20。商品錢另計，貨到付款。</p>
+<div id="dMine"></div></div>
+</div><div id="dAdmin"></div>
+</div></div></section>
+
+<!-- PLAY -->
+<section data-v="play" hidden><div class="band"><div class="wrap">
+<h2>小孩玩伴配對</h2>
+<div class="card" style="margin:12px 0;border-color:var(--sun)"><b>家長揪團規則</b>：家長全程陪同、只約公共場所（公園、活動中心、圖書館）、不公開孩子的姓名與照片、不私下接送別人的孩子。</div>
+<div class="grid">
+<form id="pF" class="card"><h3>我要揪團</h3>
+<label for="pPlace">地點（公共場所）</label><input id="pPlace" required placeholder="例：大同村活動中心前廣場">
+<div style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="pDate">日期</label><input id="pDate" type="date" required></div><div><label for="pTime">時間</label><input id="pTime" type="time" required value="16:00"></div></div>
+<label for="pAge">孩子年齡</label><select id="pAge"><option>0–3 歲</option><option selected>3–6 歲</option><option>6–9 歲</option><option>9–12 歲</option></select>
+<label for="pAct">玩什麼</label><select id="pAct"><option>溜滑梯、跑跑跳跳</option><option>騎腳踏車</option><option>玩沙、看海</option><option>桌遊、積木</option><option>說故事、畫畫</option></select>
+<label for="pNote">備註</label><input id="pNote" placeholder="例：會帶泡泡水">
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="pOk" required style="width:22px;min-height:22px;flex:none"> 我會全程陪同，並遵守上面的規則</label>
+<button style="width:100%;margin-top:12px">發起揪團</button></form>
+<div><h3 style="margin-bottom:10px">即將舉行</h3><div id="pList" style="display:grid;gap:10px"></div></div>
+</div></div></div></section>
+
+
+<!-- INVOICE -->
+<style>.inv{font-size:clamp(40px,10vw,64px);text-align:center;letter-spacing:.2em;font-weight:900;font-variant-numeric:tabular-nums;max-width:420px}
+.res{font-size:22px;font-weight:900;margin-top:12px;min-height:34px}.num{font-size:22px;font-weight:900;letter-spacing:.06em;font-variant-numeric:tabular-nums}.num b{color:var(--red)}</style>
+<section data-v="invoice" hidden><div class="band"><div class="wrap">
+<h2>統一發票兌獎</h2><p class="mut">先輸入發票末三碼，有中再輸入完整 8 碼確認。</p>
+<select id="iP" style="max-width:300px;margin:10px 0"></select>
+<input id="iN" class="inv" inputmode="numeric" maxlength="8" placeholder="末三碼" autocomplete="off" aria-label="發票號碼">
+<div class="res" id="iR" role="status"></div>
+<div class="grid" id="iNums" style="margin-top:16px"></div>
+<p class="mut" id="iClaim"></p>
+<p class="mut">中獎請帶身分證與發票到郵局或便利商店兌領。三獎以上扣 20% 所得稅。號碼以財政部稅務入口網公告為準。</p>
+<div id="iEdit"></div>
+</div></div></section>
+
+<!-- ABOUT -->
+<section data-v="about" hidden><div class="band"><div class="wrap">
+<h2>認識伸港・看影片</h2>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>伸港鄉</h3><p id="aTown"></p></div>
+<div class="card"><h3>這個網站</h3><p id="aSite"></p></div>
+</div>
+<h3 style="margin:26px 0 10px">影片</h3>
+<div class="grid" id="vList"></div>
+<div id="aEdit"></div>
+</div></div></section>
+
+<style>.prog{margin-top:12px;display:grid;gap:8px}.pg{border:2px solid var(--sun);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.adm{background:var(--sun);color:#13252b;font-weight:900;font-size:13px;padding:2px 8px;border-radius:6px}
+.cmts{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:8px}.cm{background:var(--sea2);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.more{min-height:36px;justify-self:start}.cmtF{display:flex;gap:6px}.cmtF input{flex:1;min-height:40px}.cmtF button{min-height:40px;padding:0 14px;flex:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}.thumbs .th{position:relative}.thumbs .th button{position:absolute;top:-8px;right:-8px;min-height:28px;width:28px;padding:0;border-radius:50%;background:var(--red)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:92vw}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:8;padding:16px}.dlg .card{width:min(560px,100%)}</style>
+<div id="toast" role="status"></div><div id="dlgBox"></div>
+
+<script>
+/* ▼ Firebase 設定：把 Firebase 主控台給你的 firebaseConfig 貼在這裡 */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyAHpQ2F9ISm7TFhkBxfz7nFvhe5R9Gkklo",
+  authDomain:"shengang-66c16.firebaseapp.com",
+  projectId:"shengang-66c16",
+  storageBucket:"shengang-66c16.firebasestorage.app",
+  messagingSenderId:"457618935867",
+  appId:"1:457618935867:web:c3005fa30c2682d675cc1e"
+};
+/* ▲ */
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const V=['大同','海尾','全興','溪底','定興','什股','泉州','泉厝','曾家','蚵寮','新港','埤墘','七嘉','汴頭'];
+const DIST=[{n:'第1選區',v:['大同','海尾','全興'],r:['林明鴻','洪榮興']},{n:'第2選區',v:['溪底','定興'],r:['柯嘉換（主席）','柯俊生']},{n:'第3選區',v:['什股','泉州','泉厝','曾家','蚵寮'],r:['周慶郎','曾正安','王水泉']},{n:'第4選區',v:['新港','埤墘','七嘉','汴頭'],r:['周育如','柯峯茗','柯尊暐','柯佑勲']}];
+const CATS=['吃的','修繕水電','生活服務','農漁產'];
+const WD='日一二三四五六';
+function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+const S={accidents:[],shops:[{id:'x1',n:'海口蚵仔煎',c:'吃的',v:'蚵寮',d:'午晚餐 11:00–19:00，週一休',t:''},{id:'x2',n:'阿明水電行',c:'修繕水電',v:'大同',d:'漏水、跳電、熱水器，可到府',t:''},{id:'x3',n:'溪底菜園直送',c:'農漁產',v:'溪底',d:'當季蔬菜，週六早上取貨',t:''}],shopSubs:[],orders:[],play:[],playJoins:[],officials:{},invoice:{},videos:[],about:{},repairs:[],repairTel:[],repairPlus:[],comments:[],progress:[],orderStatus:{},subsDone:{}};
+let db=null,user=null,me='local',owner=false,names={},adminSubs=null,auth=null;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('sg_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sg_'+k,JSON.stringify(v))}catch{}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${e(x)}</option>`).join('');
+async function put(col,id,obj){if(db){try{await db.collection(col).doc(id).set(obj)}catch(err){toast('沒有儲存成功：'+(err.message||'權限不足'));throw err}}else{const a=S[col];if(Array.isArray(a)){const i=a.findIndex(x=>x.id===id);i>=0?a[i]={id,...obj}:a.push({id,...obj})}else a[id]=obj;render()}}
+async function pushMine(col,item){const d={...item,by:me};if(db){try{await db.collection(col).doc(item.id).set(d)}catch(err){toast('沒有儲存成功，請稍後再試');throw err}}else{S[col].push(d);render()}}
+async function adminSet(col,id,ch){const it=S[col].find(x=>x.id===id);if(!it)return;if(db){try{const ref=db.collection(col).doc(id);ch?await ref.update(ch):await ref.delete()}catch(err){toast('只有管理員可以修改')}}else{S[col]=ch?S[col].map(x=>x.id===id?{...x,...ch}:x):S[col].filter(x=>x.id!==id);render()}}
+async function del(col,id){if(db)await db.collection(col).doc(id).delete();else{S[col]=S[col].filter(x=>x.id!==id);render()}}
+let ac;function beep(){try{ac=ac||new AudioContext();[0,.25,.5].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime+t);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)})}catch{}}
+const p2=n=>String(n).padStart(2,'0'),stamp=t=>{const d=new Date(t);return d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4),r=m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時前':Math.floor(m/1440)+' 天前';return stamp(t)+'（'+r+'）'};
+
+/* garbage */
+['#cV','#sV','#dTo','#fV'].forEach(s=>$(s).innerHTML=opts(V,LS.get('v','大同')));
+$('#sC').innerHTML=opts(CATS);
+
+
+/* photos */
+let assets=null;const pics={c:[],f:[]};
+async function shrink(f){try{const im=await createImageBitmap(f),k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.72))}catch{return f}}
+function drawPics(k){$('#'+k+'Th').innerHTML=pics[k].map((b,i)=>`<div class="th"><img src="${b._u}" alt="待上傳照片 ${i+1}"><button type="button" data-rmpic="${k}${i}" aria-label="移除">×</button></div>`).join('');$('#'+k+'Pic').disabled=pics[k].length>=3}
+['c','f'].forEach(k=>$('#'+k+'Pic').onchange=async ev=>{const fs=[...ev.target.files];ev.target.value='';if(pics[k].length+fs.length>3)toast('最多 3 張照片');for(const f of fs.slice(0,3-pics[k].length)){if(!f.type.startsWith('image/'))continue;const b=await shrink(f);b._u=URL.createObjectURL(b);pics[k].push(b)}drawPics(k)});
+const toData=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+async function upPics(k){const out=[];for(const b of pics[k])out.push(db?await toData(b):b._u);return out}
+function clearPics(k){pics[k]=[];drawPics(k)}
+const picSrc=id=>{id=String(id);return /^(blob:|data:image\/(jpeg|png|webp);base64,)/.test(id)?id:''};
+const picRow=a=>a&&a.length?`<div class="thumbs">${a.map((id,i)=>`<img src="${e(picSrc(id))}" alt="現場照片 ${i+1}" loading="lazy" data-big="${e(picSrc(id))}">`).join('')}</div>`:'';
+async function busy(form,fn){const b=form.querySelector('button:not([type=button])'),t=b.textContent;b.disabled=true;b.textContent=pics.c.length||pics.f.length?'照片上傳中…':'送出中…';try{await fn()}catch(err){toast('送出失敗，請再試一次')}finally{b.disabled=false;b.textContent=t}}
+
+/* crash */
+$('#cF').onsubmit=ev=>{ev.preventDefault();busy($('#cF'),async()=>{const photos=await upPics('c');await pushMine('accidents',{id:uid(),photos,v:$('#cV').value,place:$('#cP').value.trim(),kind:$('#cK').value,note:$('#cN').value.trim(),at:Date.now(),by:me});$('#cF').reset();clearPics('c');$('#cV').value=LS.get('v','大同');toast('已通報，謝謝你提醒鄉親')})};
+function crashCard(a,full){return`<div class="card alert"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${e(a.v)}村・${e(a.place)}</b><span class="mut">${ago(a.at)}</span></div><span class="tag">${e(a.kind)}</span>${a.note?`<div style="margin-top:6px">${e(a.note)}</div>`:''}${picRow(a.photos)}${owner?`<button class="ghost" data-del="${e(a.id)}" style="margin-top:8px;min-height:36px">刪除</button>`:''}${full?cmtBox('accidents:'+a.id):`<div class="mut" style="margin-top:6px">${cmtN('accidents:'+a.id)}</div>`}</div>`}
+
+/* people */
+function renderPeople(){const info=S.officials.reps?.map||{},ch=S.officials.chiefs?.map||{};
+$('#reps').innerHTML=DIST.map(d=>`<div class="card"><h3>${d.n}</h3><div class="mut">${d.v.map(x=>x+'村').join('、')}</div><div class="rep">${d.r.map(n=>{const k=n.replace(/（.*）/,''),i=info[k];return`<span>${e(n)}${i?.tel?`<br><small style="font-weight:400">${e(i.tel)}</small>`:''}</span>`}).join('')}</div></div>`).join('');
+$('#chiefs').innerHTML=V.map(v=>`<tr><td><b>${v}村</b></td><td>${e(ch[v]?.name||'待更新')}</td><td>${e(ch[v]?.tel||'')}</td></tr>`).join('');
+$('#pEdit').innerHTML=owner?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="ghost" id="edC">編輯村長名單</button><button class="ghost" id="edR">編輯代表電話</button></div>`:'';
+if(owner){$('#edC').onclick=()=>dialog('村長名單','<label>一行一村：村名,姓名,電話</label><textarea id="xC" rows="14">'+e(V.map(v=>[v,ch[v]?.name||'',ch[v]?.tel||''].join(',')).join('\n'))+'</textarea>',()=>{const m={};$('#xC').value.split('\n').forEach(l=>{const [v,name,tel]=l.split(',').map(s=>(s||'').trim());if(V.includes(v))m[v]={name,tel}});return put('officials','chiefs',{map:m})});
+$('#edR').onclick=()=>dialog('代表聯絡電話','<label>一行一位：姓名,電話</label><textarea id="xR" rows="12">'+e(DIST.flatMap(d=>d.r).map(n=>{const k=n.replace(/（.*）/,'');return k+','+(info[k]?.tel||'')}).join('\n'))+'</textarea>',()=>{const m={};$('#xR').value.split('\n').forEach(l=>{const [n,tel]=l.split(',').map(s=>(s||'').trim());if(n)m[n]={tel}});return put('officials','reps',{map:m})})}}
+
+/* shops */
+let cat='全部';
+function renderShops(){$('#sCats').innerHTML=['全部',...CATS].map(c=>`<button class="${c===cat?'':'ghost'}" data-cat="${c}" style="min-height:38px">${c}</button>`).join('');
+const q=$('#sQ').value.trim(),list=S.shops.filter(s=>(cat==='全部'||s.c===cat)&&(!q||[s.n,s.d,s.v,s.c].join(' ').includes(q)));
+$('#sSample').hidden=!!db&&!S.shops.some(s=>s.id.startsWith('x'));
+$('#sList').innerHTML=list.map(s=>`<div class="card"><span class="tag">${e(s.c)}</span> <span class="mut">${e(s.v)}村</span><h3 style="margin:8px 0 4px">${e(s.n)}</h3><div>${e(s.d)}</div>${s.t?`<div style="margin-top:6px"><a href="tel:${e(s.t)}">${e(s.t)}</a></div>`:''}${owner?`<button class="ghost" data-sdel="${e(s.id)}" style="margin-top:8px;min-height:36px">下架</button>`:''}</div>`).join('')||'<p class="mut">找不到符合的店家。</p>';
+const subs=S.shopSubs.filter(x=>!S.shops.some(y=>y.id===x.id)&&!S.subsDone[x.id]);$('#sAdmin').innerHTML=owner&&subs.length?`<h3 style="margin:24px 0 8px">待審核（${subs.length}）</h3>`+subs.map(s=>`<div class="card" style="margin-bottom:8px"><b>${e(s.n)}</b>・${e(s.c)}・${e(s.v)}村<div>${e(s.d)} ${e(s.t)}</div><button data-ok="${e(s.id)}" style="margin-top:8px;min-height:36px">上架</button> <button class="ghost" data-no="${e(s.id)}" style="min-height:36px">刪除</button></div>`).join(''):''}
+$('#sQ').oninput=renderShops;
+$('#sF').onsubmit=async ev=>{ev.preventDefault();await pushMine('shopSubs',{id:uid(),n:$('#sN').value.trim(),c:$('#sC').value,v:$('#sV').value,d:$('#sD').value.trim(),t:$('#sT').value.trim(),at:Date.now()});$('#sF').reset();toast('謝謝推薦，審核後上架')};
+
+/* deliver */
+function fee(){let f=60,w=['基本 60'];const z=+$('#dZone').value;if(z){f+=z;w.push((z>50?'和美線西 +':'跨村 +')+z)}if($('#dNight').checked){f+=30;w.push('夜間 +30')}if($('#dHeavy').checked){f+=20;w.push('重物 +20')}$('#fee').textContent='NT$'+f;$('#feeWhy').textContent=w.join('、');return f}
+['#dZone','#dNight','#dHeavy'].forEach(s=>$(s).onchange=fee);
+$('#dF').onsubmit=async ev=>{ev.preventDefault();const id=uid(),o={name:$('#dName').value.trim(),tel:$('#dTel').value.trim(),from:$('#dFrom').value.trim(),what:$('#dWhat').value.trim(),to:$('#dTo').value,addr:$('#dAddr').value.trim(),fee:fee(),night:$('#dNight').checked,st:'新單',at:Date.now(),by:me};await pushMine('orders',{id,...o});const mine=LS.get('orders',[]);mine.unshift({id,what:o.what,fee:o.fee,at:o.at});LS.set('orders',mine.slice(0,10));$('#dF').reset();fee();renderMine();toast('訂單已送出，會打電話跟你確認')};
+function renderMine(){const m=LS.get('orders',[]);$('#dMine').innerHTML=m.length?'<h3 style="margin:18px 0 6px">我送出的訂單</h3>'+m.map(o=>`<div class="mut">${stamp(o.at)}・${e(o.what.slice(0,20))}・NT$${o.fee}・${e(S.orderStatus[o.id]?.st||'已送出')}</div>`).join(''):''}
+function renderOrders(){$('#dAdmin').innerHTML=owner?`<h3 style="margin:26px 0 8px">訂單管理（只有你看得到）</h3>`+(S.orders.slice().sort((a,b)=>b.at-a.at).map(o=>{const st=S.orderStatus[o.id]?.st||'新單';return`<div class="card" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${e(o.name)}・${e(o.tel)}</b><span class="tag">${e(st)}</span></div><div>${e(o.from)} → ${e(o.to)}村 ${e(o.addr)}</div><div>${e(o.what)}</div><div class="mut">${ago(o.at)}・NT$${o.fee}</div>${['已接單','送達'].map(s=>`<button class="ghost" data-st="${s}" data-oid="${e(o.id)}" style="min-height:36px;margin:6px 6px 0 0">${s}</button>`).join('')}</div>`}).join('')||'<p class="mut">還沒有訂單。</p>'):''}
+
+/* play */
+$('#pDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('#pF').onsubmit=async ev=>{ev.preventDefault();await pushMine('play',{id:uid(),place:$('#pPlace').value.trim(),date:$('#pDate').value,time:$('#pTime').value,age:$('#pAge').value,act:$('#pAct').value,note:$('#pNote').value.trim(),by:me,at:Date.now()});$('#pF').reset();toast('揪團已發起')};
+async function renderPlay(){const today=new Date();today.setHours(0,0,0,0);const list=S.play.filter(p=>new Date(p.date+'T00:00')>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const ids=[...new Set(list.flatMap(p=>[p.by,...S.playJoins.filter(j=>j.ev===p.id).map(j=>j.by)]))];if(user&&ids.length){try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=ps[i]?.name||'')}catch{}}
+const nm=i=>i===me?'你':'家長#'+String(i).slice(-4);
+$('#pList').innerHTML=list.map(p=>{const js=S.playJoins.filter(j=>j.ev===p.id),inn=js.some(j=>j.by===me),d=new Date(p.date+'T00:00');return`<div class="card"><div style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums">${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）${e(p.time)}</div><b>${e(p.place)}</b><div><span class="tag">${e(p.age)}</span> ${e(p.act)}</div>${p.note?`<div class="mut">${e(p.note)}</div>`:''}<div class="mut" style="margin-top:6px">發起：${e(nm(p.by))}${p.at?'・'+stamp(p.at):''}${js.length?`・要去：${js.map(j=>e(nm(j.by))).join('、')}`:''}</div>${p.by===me?'':inn?'<div class="tag" style="margin-top:8px">你已報名</div>':`<button data-join="${e(p.id)}" style="min-height:36px;margin-top:8px">我們也要去</button>`}${owner?`<button class="ghost" data-pdel="${e(p.id)}" style="min-height:36px;margin:8px 0 0 6px">刪除揪團</button>`:''}</div>`}).join('')||'<p class="mut">目前沒有揪團，發起第一團吧。</p>'}
+
+
+/* invoice */
+const INV0=[{id:'11509',name:'115年 9–10月',sp:'97606522',gp:'76160702',f:['02096005','28745017','76740352'],claim:'領獎期間 115/12/6 – 116/3/5'},{id:'11507',name:'115年 7–8月',sp:'89996565',gp:'91098182',f:['54348835','44991397','06595111'],claim:'領獎期間 115/10/6 – 116/1/5'}];
+const invs=()=>{const a=Object.values(S.invoice||{}).filter(x=>x.sp);return(a.length?a:INV0).sort((x,y)=>y.id.localeCompare(x.id))};
+const PR=[[8,'頭獎 20 萬'],[7,'二獎 4 萬'],[6,'三獎 1 萬'],[5,'四獎 4 千'],[4,'五獎 1 千'],[3,'六獎 200 元']];
+function check(){const P=invs().find(x=>x.id===$('#iP').value)||invs()[0],n=$('#iN').value.replace(/\D/g,''),r=$('#iR');if(n.length<3){r.textContent='';return}
+const t3=n.slice(-3),hit3=[P.sp,P.gp,...P.f].some(x=>x.endsWith(t3));
+if(n.length<8){r.style.color=hit3?'var(--red)':'var(--mut)';r.textContent=hit3?'末三碼有對中！請輸入完整 8 碼':'沒中，下一張';return}
+let win='';if(n===P.sp)win='特別獎 1,000 萬';else if(n===P.gp)win='特獎 200 萬';else for(const [k,l] of PR){if(P.f.some(x=>x.slice(-k)===n.slice(-k))){win=l;break}}
+r.style.color=win?'var(--red)':'var(--mut)';r.textContent=win?'恭喜中了 '+win+'！':'可惜沒中';if(win)beep()}
+function renderInv(){const a=invs(),cur=$('#iP').value;$('#iP').innerHTML=a.map(x=>`<option value="${e(x.id)}">${e(x.name)}</option>`).join('');if(a.some(x=>x.id===cur))$('#iP').value=cur;const P=a.find(x=>x.id===$('#iP').value)||a[0];
+const hl=x=>e(x.slice(0,5))+'<b>'+e(x.slice(5))+'</b>';
+$('#iNums').innerHTML=`<div class="card"><div class="mut">特別獎 1,000 萬（8 碼全中）</div><div class="num">${hl(P.sp)}</div></div><div class="card"><div class="mut">特獎 200 萬（8 碼全中）</div><div class="num">${hl(P.gp)}</div></div><div class="card"><div class="mut">頭獎 20 萬；末 3–7 碼相同得二至六獎</div>${P.f.map(x=>`<div class="num">${hl(x)}</div>`).join('')}</div>`;
+$('#iClaim').textContent=P.claim||'';
+$('#iEdit').innerHTML=owner?'<button class="ghost" id="iEd">新增／更新一期號碼</button>':'';if(owner)$('#iEd').onclick=()=>dialog('發票號碼','<label>期別代號（例：11511）</label><input id="xI"><label>顯示名稱</label><input id="xNm" placeholder="115年 11–12月"><label>特別獎</label><input id="xSp" inputmode="numeric"><label>特獎</label><input id="xGp" inputmode="numeric"><label>頭獎三組（逗號分隔）</label><input id="xF"><label>領獎期間</label><input id="xCl">',()=>{const f=$('#xF').value.split(/[,，\s]+/).filter(x=>/^\d{8}$/.test(x));if(!/^\d{8}$/.test($('#xSp').value)||!/^\d{8}$/.test($('#xGp').value)||!f.length){toast('號碼要 8 碼');throw 0}return put('invoice',$('#xI').value.trim()||uid(),{name:$('#xNm').value.trim(),sp:$('#xSp').value,gp:$('#xGp').value,f,claim:$('#xCl').value.trim()})});check()}
+$('#iN').oninput=check;$('#iP').onchange=()=>{renderInv();$('#iN').focus()};
+
+/* about + video */
+const ABOUT0={town:'伸港鄉在彰化縣最北端的海口，共 14 村：大同、海尾、全興、溪底、定興、什股、泉州、泉厝、曾家、蚵寮、新港、埤墘、七嘉、汴頭，人口約 3.8 萬。',site:'把鄉親每天用得到的資訊放在一起：垃圾車、路況、找代表村長、在地店家、跑腿外送、小孩玩伴、發票兌獎。歡迎推薦店家、通報路況，一起讓伸港更方便。'};
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
+function renderAbout(){const a=S.about?.text||ABOUT0;$('#aTown').textContent=a.town;$('#aSite').textContent=a.site;
+const vs=(S.videos||[]).filter(v=>/^https:\/\//.test(v.url)).sort((x,y)=>(y.at||0)-(x.at||0));
+$('#vList').innerHTML=vs.map(v=>`<a class="card" href="${e(v.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);display:block"><div style="aspect-ratio:16/9;border-radius:10px;background:var(--sea);display:grid;place-items:center;margin-bottom:10px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc83a"/><path d="M26 20v24l20-12z" fill="#13252b"/></svg></div><b>${e(v.title)}</b><div class="mut">${e(v.note||'')}　點開觀看</div>${owner?`<button class="ghost" data-vdel="${e(v.id)}" style="min-height:36px;margin-top:8px">移除</button>`:''}</a>`).join('')||'<p class="mut">影片準備中。</p>';
+$('#aEdit').innerHTML=owner?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="ghost" id="vAdd">新增影片</button><button class="ghost" id="aEd">編輯介紹</button></div>':'';
+if(owner){$('#vAdd').onclick=()=>dialog('新增影片','<label>影片網址（YouTube、Facebook 等，https 開頭）</label><input id="xU"><label>標題</label><input id="xT"><label>說明</label><input id="xV">',()=>{const u=$('#xU').value.trim();if(!/^https:\/\//.test(u)){toast('網址要 https 開頭');throw 0}return put('videos',uid(),{url:u,title:$('#xT').value.trim()||'影片',note:$('#xV').value.trim(),at:Date.now()})});
+$('#aEd').onclick=()=>dialog('編輯介紹','<label>伸港鄉</label><textarea id="xA" rows="4">'+e(a.town)+'</textarea><label>這個網站</label><textarea id="xB" rows="4">'+e(a.site)+'</textarea>',()=>put('about','text',{town:$('#xA').value.trim(),site:$('#xB').value.trim()}))}}
+
+
+/* repairs */
+const FST=['已通報','處理中','已修好'];let fTab='未完成';
+$('#fF').onsubmit=ev=>{ev.preventDefault();busy($('#fF'),async()=>{const id=uid(),tel=$('#fT').value.trim(),photos=await upPics('f');await pushMine('repairs',{id,photos,k:$('#fK').value,v:$('#fV').value,place:$('#fP').value.trim(),note:$('#fN').value.trim(),st:'已通報',at:Date.now(),by:me,plus:[]});if(tel)await pushMine('repairTel',{id,tel}).catch(()=>{});$('#fF').reset();clearPics('f');$('#fV').value=LS.get('v','大同');toast('已通報，會追蹤處理進度')})};
+function renderFix(){const all=(S.repairs||[]).slice().sort((a,b)=>b.at-a.at),open=all.filter(r=>r.st!=='已修好');$('#fixN').textContent=open.length?open.length+' 件處理中':'路燈、坑洞、水溝';
+$('#fTabs').innerHTML=['未完成','已修好'].map(t=>`<button class="${t===fTab?'':'ghost'}" data-ftab="${t}" style="min-height:38px">${t}</button>`).join('');
+const list=fTab==='已修好'?all.filter(r=>r.st==='已修好'):open,tel=Object.fromEntries((S.repairTel||[]).map(x=>[x.id,x]));
+$('#fList').innerHTML=list.map(r=>{const pl=S.repairPlus.filter(x=>x.rid===r.id),mine=pl.some(x=>x.by===me);return`<div class="card" style="border-inline-start:6px solid ${r.st==='已修好'?'var(--sea)':'var(--sun)'}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${e(r.k)}・${e(r.v)}村</b><span class="tag">${e(r.st)}</span></div><div>${e(r.place)}</div>${r.note?`<div class="mut">${e(r.note)}</div>`:''}${picRow(r.photos)}<div class="mut">${ago(r.at)}${pl.length?'・'+pl.length+' 人也遇到':''}${owner&&tel[r.id]?.tel?'・電話 '+e(tel[r.id].tel):''}</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${r.st==='已修好'?'':mine?'<span class="tag">你已 +1</span>':`<button class="ghost" data-plus="${e(r.id)}" style="min-height:36px">我也遇到 +1</button>`}${owner?FST.filter(x=>x!==r.st).map(x=>`<button class="ghost" data-fst="${x}" data-fid="${e(r.id)}" style="min-height:36px">改為${x}</button>`).join('')+`<button class="ghost" data-fdel="${e(r.id)}" style="min-height:36px">刪除</button>`:''}</div>${progBox('repairs:'+r.id)}${cmtBox('repairs:'+r.id)}</div>`}).join('')||'<p class="mut">'+(fTab==='已修好'?'還沒有修好的紀錄。':'目前沒有待修項目。')+'</p>'}
+const upd=(id,ch)=>adminSet('repairs',id,ch);
+
+
+
+/* admin progress */
+const progOf=ref=>(S.progress||[]).filter(x=>x.ref===ref).sort((a,b)=>a.at-b.at);
+function progBox(ref){const ps=progOf(ref);if(!ps.length&&!owner)return'';return`<div class="prog">${ps.map(x=>`<div class="pg"><div><span class="adm">管理員進度</span> <span class="mut">${stamp(x.at)}</span>${owner?` <button class="ghost" data-pgdel="${e(x.id)}" style="min-height:28px;padding:0 8px;font-size:13px">刪除</button>`:''}</div><div>${e(x.text)}</div></div>`).join('')}${owner?`<form class="progF cmtF" data-ref="${e(ref)}"><input class="progIn" data-ref="p:${e(ref)}" maxlength="300" placeholder="回報處理進度，例：已轉給鄉公所建設課" aria-label="處理進度"><button>發布進度</button></form>`:''}</div>`}
+const addProg=(ref,text)=>put('progress',uid(),{ref,text,at:Date.now()});
+
+/* comments */
+const expanded=new Set();
+const cmtsOf=ref=>(S.comments||[]).filter(c=>c.ref===ref).sort((a,b)=>a.at-b.at);
+const cmtN=ref=>{const n=cmtsOf(ref).length;return n?n+' 則留言':''};
+const who=i=>i===me?'你':'鄉親#'+String(i).slice(-4);
+function cmtBox(ref){const cs=cmtsOf(ref),hid=expanded.has(ref)?0:Math.max(0,cs.length-3),sh=cs.slice(hid);
+return`<div class="cmts"><div class="mut" style="font-weight:700">留言${cs.length?'（'+cs.length+'）':''}</div>${hid?`<button class="ghost more" data-more="${e(ref)}">顯示更多（還有 ${hid} 則）</button>`:''}${sh.map(c=>`<div class="cm"><div><b>${e(who(c.by))}</b> <span class="mut">${stamp(c.at)}</span>${owner?` <button class="ghost" data-cdel="${e(c.id)}" style="min-height:28px;padding:0 8px;font-size:13px">刪除</button>`:''}</div><div>${e(c.text)}</div></div>`).join('')}${expanded.has(ref)&&cs.length>3?`<button class="ghost more" data-less="${e(ref)}">收合</button>`:''}<form class="cmtF" data-ref="${e(ref)}"><input class="cmtIn" data-ref="${e(ref)}" maxlength="200" placeholder="寫下留言…" aria-label="留言"><button>留言</button></form></div>`}
+function saveCmt(){const v={},f=document.activeElement;document.querySelectorAll('.cmtIn,.progIn').forEach(i=>{if(i.value)v[i.dataset.ref]=i.value});return{v,f:f?.matches?.('.cmtIn,.progIn')?f.dataset.ref:null,inCrash:!!f?.closest?.('#cList')}}
+function restoreCmt(k){document.querySelectorAll('.cmtIn,.progIn').forEach(i=>{if(k.v[i.dataset.ref])i.value=k.v[i.dataset.ref]});if(k.f){const i=document.querySelector((k.inCrash?'#cList ':'#fList ')+`input[data-ref="${CSS.escape(k.f)}"]`);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
+let nameBusy=false;async function fetchNames(){if(!user||nameBusy)return;const ids=[...new Set((S.comments||[]).map(c=>c.by))].filter(i=>i!==me&&!(i in names));if(!ids.length)return;nameBusy=true;try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=ps[i]?.name||'')}catch{ids.forEach(i=>names[i]='')}nameBusy=false;render()}
+document.addEventListener('submit',async ev=>{const pf=ev.target.closest('.progF');if(pf){ev.preventDefault();const i=pf.querySelector('input'),t=i.value.trim();if(!t)return;i.value='';try{await addProg(pf.dataset.ref,t.slice(0,300));document.querySelectorAll(`.progIn[data-ref="p:${CSS.escape(pf.dataset.ref)}"]`).forEach(x=>x.value='');toast('進度已發布')}catch{i.value=t}return}const f=ev.target.closest('.cmtF');if(!f)return;ev.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;const b=f.querySelector('button');b.disabled=true;try{await pushMine('comments',{id:uid(),ref:f.dataset.ref,text:t.slice(0,200),at:Date.now()});document.querySelectorAll(`.cmtIn[data-ref="${CSS.escape(f.dataset.ref)}"]`).forEach(x=>x.value='');render()}catch{}finally{b.disabled=false}});
+
+/* shared */
+function dialog(title,body,save){$('#dlgBox').innerHTML=`<div class="dlg"><div class="card"><h3>${e(title)}</h3>${body}<div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="ghost" id="xNo">取消</button><button id="xOk">儲存</button></div></div></div>`;$('#xNo').onclick=()=>$('#dlgBox').innerHTML='';$('#xOk').onclick=async()=>{try{await save();$('#dlgBox').innerHTML='';toast('已儲存')}catch{}}}
+document.addEventListener('click',async ev=>{const im=ev.target.closest('img[data-big]');if(im){$('#dlgBox').innerHTML=`<div class="dlg" id="lb" style="cursor:zoom-out"><img src="${e(im.dataset.big)}" alt="照片" style="max-width:100%;max-height:90vh;border-radius:12px"></div>`;$('#lb').onclick=()=>$('#dlgBox').innerHTML='';return}const b=ev.target.closest('button');if(!b)return;if(b.dataset.rmpic){const k=b.dataset.rmpic[0],i=+b.dataset.rmpic.slice(1);pics[k].splice(i,1);drawPics(k);return}if(b.dataset.vdel)ev.preventDefault();const d=b.dataset;
+if(d.more){expanded.add(d.more);render()}if(d.less){expanded.delete(d.less);render()}if(d.cdel)adminSet('comments',d.cdel,null);if(d.cat){cat=d.cat;renderShops()}if(d.del)adminSet('accidents',d.del,null);if(d.sdel)del('shops',d.sdel);
+if(d.ok){const s=S.shopSubs.find(x=>x.id===d.ok);await put('shops',s.id,{n:s.n,c:s.c,v:s.v,d:s.d,t:s.t})}if(d.no)put('subsDone',d.no,{at:Date.now()});
+if(d.st)put('orderStatus',d.oid,{st:d.st});
+if(d.pdel)adminSet('play',d.pdel,null);if(d.ftab){fTab=d.ftab;renderFix()}if(d.fst){upd(d.fid,{st:d.fst});addProg('repairs:'+d.fid,'狀態更新為「'+d.fst+'」').catch(()=>{})}if(d.pgdel)del('progress',d.pgdel);if(d.fdel)adminSet('repairs',d.fdel,null);if(d.plus&&!S.repairPlus.some(x=>x.rid===d.plus&&x.by===me))pushMine('repairPlus',{id:uid(),rid:d.plus});if(d.vdel){ev.preventDefault();del('videos',d.vdel)}if(d.join&&!S.playJoins.some(j=>j.ev===d.join&&j.by===me))pushMine('playJoins',{id:uid(),ev:d.join})});
+function render(){const recent=S.accidents.filter(a=>Date.now()-a.at<864e5).sort((a,b)=>b.at-a.at);const keep=saveCmt();$('#cList').innerHTML=recent.map(a=>crashCard(a,1)).join('')||'<p class="mut">24 小時內沒有通報，行車平安。</p>';$('#homeCrash').innerHTML=recent.slice(0,2).map(a=>crashCard(a,0)).join('')||'<p class="mut">目前沒有車禍通報。</p>';$('#crashN').textContent=recent.length?recent.length+' 則通報':'附近即時狀況';
+$('#hCrash').textContent=recent.length;$('#hFix').textContent=(S.repairs||[]).filter(r=>r.st!=='已修好').length;renderPeople();renderShops();renderOrders();renderPlay();renderInv();renderAbout();renderFix();restoreCmt(keep);fetchNames()}
+function show(){const v=(location.hash||'#home').slice(1);const ok=[...document.querySelectorAll('[data-v]')].some(s=>s.dataset.v===v)?v:'home';document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==ok);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));scrollTo(0,0)}
+
+async function _unusedSha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setAdmin(on){owner=on;$('#adm').textContent=on?'登出管理員':'管理員登入';if(on&&adminSubs)adminSubs();render()}
+$('#adm').onclick=()=>{if(owner){if(auth)auth.signOut().then(()=>auth.signInAnonymously());setAdmin(false);toast('已登出管理員');return}dialog('管理員登入','<label for="xEm">管理員 Email</label><input id="xEm" type="email" autocomplete="username"><label for="xPw">密碼</label><input id="xPw" type="password" autocomplete="current-password">',async()=>{if(!auth){setAdmin(true);toast('示範模式：已進入管理員畫面');return}try{await auth.signInWithEmailAndPassword($('#xEm').value.trim(),$('#xPw').value)}catch(err){toast('帳號或密碼錯誤');throw 0}});setTimeout(()=>$('#xEm')?.focus(),50);$('#xOk').textContent='登入'};
+$('#adm').textContent='管理員登入';
+addEventListener('hashchange',show);show();fee();renderMine();render();
+(async()=>{if(!FIREBASE_CONFIG||!window.firebase){$('#demo').style.display='block';return}
+try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore()}catch(err){db=null;$('#demo').style.display='block';return}
+S.shops=[];let started=false,adminOn=false;
+const sub=(col,map,q)=>(q||db.collection(col)).onSnapshot(sn=>{const a=sn.docs.map(d=>({id:d.id,...d.data()}));map?S[col]=Object.fromEntries(a.map(x=>[x.id,x])):S[col]=a;render()},()=>{});
+const recent=col=>db.collection(col).orderBy('at','desc').limit(300);
+adminSubs=()=>{if(adminOn)return;adminOn=true;sub('orders',0,recent('orders'));sub('shopSubs');sub('repairTel')};
+auth.onAuthStateChanged(u=>{if(!u){auth.signInAnonymously().catch(()=>toast('連線失敗，請重新整理'));return}me=u.uid;const adm=!u.isAnonymous;if(adm!==owner)setAdmin(adm);if(adm)adminSubs();
+if(!started){started=true;sub('accidents',0,recent('accidents'));sub('shops');sub('play',0,recent('play'));sub('playJoins');sub('repairPlus');sub('comments',0,recent('comments').limit(1000));sub('progress');sub('officials',1);sub('invoice',1);sub('about',1);sub('videos');sub('repairs',0,recent('repairs'));sub('orderStatus',1);sub('subsDone',1)}render()});
+})();
+}
+</script>
+</body></html>
