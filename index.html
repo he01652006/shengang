@@ -2,13 +2,13 @@
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>伸港鄉親生活網</title>
-<meta name="claude:search" content="給伸港鄉民用的手機生活網站：通報與查看車禍、通報路燈坑洞等維修、查鄉民代表與村長、找在地店家、叫付費外送、家長約小孩一起玩、發票對獎、看介紹與影片。海口村落與漁船插畫配海口藍，像一張村辦公處公佈欄。">
+<meta name="claude:search" content="給伸港鄉民用的手機生活網站：通報與查看事件、通報路燈坑洞等維修、查鄉民代表與村長、找在地店家、叫付費外送、家長約小孩一起玩、發票對獎、看介紹與影片。海口村落與漁船插畫配海口藍，像一張村辦公處公佈欄。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE 親切實用，像村辦公處的廣播加公佈欄
    IDEA 黃色垃圾車＋海口公佈欄：每個功能是一張貼在板上的公告
    PICTURE 首頁大幅：垃圾車開進海口村，旁邊是倒數
-   COLOUR 海口藍為底、垃圾車黃當重點、警示紅只給車禍
+   COLOUR 海口藍為底、垃圾車黃當重點、警示紅只給事件
    TYPE Noto Sans TC 900 標題 / 400 內文；LAYOUT 手機優先單欄，寬螢幕兩欄 */
 :root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0c1a20);--card:light-dark(#fff,#142830);--ink:light-dark(#13252b,#e9f1f1);--mut:light-dark(#5a6a6f,#9db1b5);--sea:light-dark(#0e4a5a,#0a3440);--sea2:light-dark(#d9ebee,#123a45);--sun:#ffc83a;--red:light-dark(#c8321f,#ff6b57);--line:light-dark(#e4e0d6,#22414b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -28,15 +28,15 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}.mut{color:
 
 <style>
 header{background:var(--sea);color:#fff;padding:14px max(5vw,16px) 0;position:sticky;top:0;z-index:5}
-header .t{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+header .t{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}header .t i{flex:none}.hb{margin-inline-start:auto;display:flex;gap:6px;flex:none}header button.hbtn{min-height:36px;padding:0 10px;color:#fff;border-color:rgba(255,255,255,.4);font-size:14px}@media(max-width:420px){header .t{font-size:17px;gap:8px}header button.hbtn{padding:0 8px;font-size:13px}}
 header .t i{width:14px;height:14px;border-radius:50%;background:var(--sun);display:inline-block}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
 nav a{flex:none;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:700;background:rgba(255,255,255,.1)}
 nav a.on{background:var(--sun);color:#13252b}
 #demo{display:none;background:var(--sun);color:#13252b;font-size:14px;padding:8px max(5vw,16px)}
 </style>
-<header><div class="t"><i></i>伸港鄉親生活網<button id="adm" class="ghost" style="margin-inline-start:auto;min-height:36px;padding:0 12px;color:#fff;border-color:rgba(255,255,255,.4);font-size:14px">管理員登入</button></div>
-<nav id="nav"><a href="#home">首頁</a><a href="#crash">車禍通報</a><a href="#fix">維修通報</a><a href="#people">代表村長</a><a href="#shops">在地店家</a><a href="#deliver">外送</a><a href="#play">小孩玩伴</a><a href="#invoice">發票兌獎</a><a href="#about">介紹影片</a></nav></header>
+<header><div class="t"><i></i><span class="nm">伸港鄉親生活網</span><span class="hb"><button id="mem" class="ghost hbtn">會員資料</button><button id="adm" class="ghost hbtn">管理員登入</button></span></div>
+<nav id="nav"><a href="#home">首頁</a><a href="#crash">事件通報</a><a href="#fix">維修通報</a><a href="#people">代表村長</a><a href="#shops">在地店家</a><a href="#deliver">外送</a><a href="#play">小孩玩伴</a><a href="#invoice">發票兌獎</a><a href="#about">介紹影片</a></nav></header>
 <div id="demo">示範模式：還沒接上資料庫，資料只存在這台裝置，重新整理就會消失。</div>
 
 <!-- HOME -->
@@ -57,7 +57,7 @@ nav a.on{background:var(--sun);color:#13252b}
 <h1 style="font-size:clamp(32px,6vw,48px);font-weight:900">伸港鄉親生活網</h1>
 <p style="opacity:.9;margin:10px 0 18px">路況、維修、找代表村長、在地店家、跑腿外送、小孩玩伴、發票兌獎，鄉親每天用得到的都在這裡。</p>
 <div style="display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))">
-<a href="#crash" style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px;color:#fff;text-decoration:none"><div class="count" id="hCrash" style="font-size:44px">0</div>則車禍通報（24小時）</a>
+<a href="#crash" style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px;color:#fff;text-decoration:none"><div class="count" id="hCrash" style="font-size:44px">0</div>則事件通報（24小時）</a>
 <a href="#fix" style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px;color:#fff;text-decoration:none"><div class="count" id="hFix" style="font-size:44px">0</div>件維修處理中</a>
 </div>
 </div>
@@ -73,9 +73,9 @@ nav a.on{background:var(--sun);color:#13252b}
 </div></div>
 <div class="band"><div class="wrap">
 <div class="tiles">
-<a href="#crash" style="border-color:var(--red)">車禍通報<span id="crashN">附近即時狀況</span></a><a href="#fix">維修通報<span id="fixN">路燈、坑洞、水溝</span></a><a href="#people">代表村長<span>找誰服務</span></a><a href="#shops">在地店家<span>伸港人開的店</span></a><a href="#deliver">外送<span>幫你跑腿送到家</span></a><a href="#play">小孩玩伴<span>家長揪團放電</span></a><a href="#invoice">發票兌獎<span>輸入末三碼</span></a><a href="#about">介紹影片<span>認識伸港</span></a>
+<a href="#crash" style="border-color:var(--red)">事件通報<span id="crashN">附近即時狀況</span></a><a href="#fix">維修通報<span id="fixN">路燈、坑洞、水溝</span></a><a href="#people">代表村長<span>找誰服務</span></a><a href="#shops">在地店家<span>伸港人開的店</span></a><a href="#deliver">外送<span>幫你跑腿送到家</span></a><a href="#play">小孩玩伴<span>家長揪團放電</span></a><a href="#invoice">發票兌獎<span>輸入末三碼</span></a><a href="#about">介紹影片<span>認識伸港</span></a>
 </div>
-<h3 style="margin:26px 0 10px">最新車禍通報</h3><div id="homeCrash"></div>
+<h3 style="margin:26px 0 10px">最新事件通報</h3><div id="homeCrash"></div>
 </div></div>
 </section>
 
@@ -85,15 +85,15 @@ nav a.on{background:var(--sun);color:#13252b}
 <style>.sos{background:var(--red);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700}.sos a{color:#fff}
 .alert{border-inline-start:6px solid var(--red)}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--sea2)}</style>
 <section data-v="crash" hidden><div class="band"><div class="wrap">
-<h2>車禍通報</h2>
+<h2>事件通報</h2>
 <div class="sos" style="margin:14px 0">有人受傷請先打 <a href="tel:119">119</a>（119），報案打 <a href="tel:110">110</a>（110）。這裡是提醒鄉親避開路段用的。</div>
 <div class="grid">
 <form id="cF" class="card"><h3>我要通報</h3>
 <label for="cV">村</label><select id="cV"></select>
 <label for="cP">地點</label><input id="cP" required placeholder="例：中興路與大同二街口">
-<label for="cK">狀況</label><select id="cK"><option>輕微擦撞</option><option>有人受傷</option><option>道路受阻，請改道</option><option>已處理完畢</option></select>
+<label for="cK">狀況</label><select id="cK"><option>輕微擦撞</option><option>有人受傷</option><option>車禍路口</option><option>交通阻礙</option><option>道路受阻，請改道</option><option>動物受傷</option><option>動物受困</option><option>路樹倒塌</option><option>其它</option></select>
 <label for="cN">補充說明</label><textarea id="cN" rows="2" placeholder="車道封閉、往哪個方向塞"></textarea>
-<div class="picf"><label for="cPic">照片（最多 3 張）</label><input type="file" id="cPic" accept="image/*" multiple><div class="thumbs" id="cTh"></div></div><p class="mut">請勿拍攝或寫出傷者、車牌等個人資料。</p>
+<div class="picf"><label for="cPic">照片（最多 3 張）<span class="req">（請至少上傳一張事發照片）</span></label><input type="file" id="cPic" accept="image/*" multiple><div class="thumbs" id="cTh"></div></div><p class="mut">請勿拍攝或寫出傷者、車牌等個人資料。</p>
 <button style="width:100%">送出通報</button></form>
 <div><h3 style="margin-bottom:10px">24 小時內通報</h3><div id="cList" style="display:grid;gap:10px"></div></div>
 </div></div></div></section>
@@ -107,7 +107,7 @@ nav a.on{background:var(--sun);color:#13252b}
 <label for="fV">村</label><select id="fV"></select>
 <label for="fP">地點</label><input id="fP" required placeholder="例：溪底路 57 號前，電桿編號寫在桿子上">
 <label for="fN">說明</label><textarea id="fN" rows="3"></textarea>
-<div class="picf"><label for="fPic">照片（最多 3 張）</label><input type="file" id="fPic" accept="image/*" multiple><div class="thumbs" id="fTh"></div><p class="mut" style="margin:6px 0 0">請只拍損壞的地方，避免拍到車牌與人臉。</p></div><label for="fT">聯絡電話（選填，只有管理員看得到）</label><input id="fT" inputmode="tel">
+<div class="picf"><label for="fPic">照片（最多 3 張）<span class="req">（請至少上傳一張事發照片）</span></label><input type="file" id="fPic" accept="image/*" multiple><div class="thumbs" id="fTh"></div><p class="mut" style="margin:6px 0 0">請只拍損壞的地方，避免拍到車牌與人臉。</p></div><label for="fT">聯絡電話（選填，只有管理員看得到）</label><input id="fT" inputmode="tel">
 <button style="width:100%;margin-top:14px">送出通報</button></form>
 <div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="fTabs"></div><div id="fList" style="display:grid;gap:10px"></div></div>
 </div></div></div></section>
@@ -205,7 +205,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1
 </div></div></section>
 
 <style>.prog{margin-top:12px;display:grid;gap:8px}.pg{border:2px solid var(--sun);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.adm{background:var(--sun);color:#13252b;font-weight:900;font-size:13px;padding:2px 8px;border-radius:6px}
-.cmts{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:8px}.cm{background:var(--sea2);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.more{min-height:36px;justify-self:start}.cmtF{display:flex;gap:6px}.cmtF input{flex:1;min-height:40px}.cmtF button{min-height:40px;padding:0 14px;flex:none}
+.cmts{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:8px}.cm{background:var(--sea2);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.more{min-height:36px;justify-self:start}.req{color:var(--red);font-weight:700;margin-inline-start:4px}.cmtF{display:flex;gap:6px}.lim{font-size:13px;margin-top:-2px}.cmtF input{flex:1;min-height:40px}.cmtF button{min-height:40px;padding:0 14px;flex:none}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}.thumbs .th{position:relative}.thumbs .th button{position:absolute;top:-8px;right:-8px;min-height:28px;width:28px;padding:0;border-radius:50%;background:var(--red)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:92vw}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:8;padding:16px}.dlg .card{width:min(560px,100%)}</style>
@@ -234,7 +234,7 @@ const DIST=[{n:'第1選區',v:['大同','海尾','全興'],r:['林明鴻','洪�
 const CATS=['吃的','修繕水電','生活服務','農漁產'];
 const WD='日一二三四五六';
 function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-const S={accidents:[],shops:[{id:'x1',n:'海口蚵仔煎',c:'吃的',v:'蚵寮',d:'午晚餐 11:00–19:00，週一休',t:''},{id:'x2',n:'阿明水電行',c:'修繕水電',v:'大同',d:'漏水、跳電、熱水器，可到府',t:''},{id:'x3',n:'溪底菜園直送',c:'農漁產',v:'溪底',d:'當季蔬菜，週六早上取貨',t:''}],shopSubs:[],orders:[],play:[],playJoins:[],officials:{},invoice:{},videos:[],about:{},repairs:[],repairTel:[],repairPlus:[],comments:[],progress:[],orderStatus:{},subsDone:{}};
+const S={accidents:[],shops:[{id:'x1',n:'海口蚵仔煎',c:'吃的',v:'蚵寮',d:'午晚餐 11:00–19:00，週一休',t:''},{id:'x2',n:'阿明水電行',c:'修繕水電',v:'大同',d:'漏水、跳電、熱水器，可到府',t:''},{id:'x3',n:'溪底菜園直送',c:'農漁產',v:'溪底',d:'當季蔬菜，週六早上取貨',t:''}],shopSubs:[],orders:[],play:[],playJoins:[],officials:{},members:{},invoice:{},videos:[],about:{},repairs:[],repairTel:[],repairPlus:[],comments:[],progress:[],orderStatus:{},subsDone:{}};
 let db=null,user=null,me='local',owner=false,names={},adminSubs=null,auth=null;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('sg_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sg_'+k,JSON.stringify(v))}catch{}}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000)};
@@ -246,10 +246,11 @@ async function adminSet(col,id,ch){const it=S[col].find(x=>x.id===id);if(!it)ret
 async function del(col,id){if(db)await db.collection(col).doc(id).delete();else{S[col]=S[col].filter(x=>x.id!==id);render()}}
 let ac;function beep(){try{ac=ac||new AudioContext();[0,.25,.5].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime+t);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)})}catch{}}
 const p2=n=>String(n).padStart(2,'0'),stamp=t=>{const d=new Date(t);return d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const nickOf=i=>S.members?.[i]?.nick||'';
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4),r=m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時前':Math.floor(m/1440)+' 天前';return stamp(t)+'（'+r+'）'};
 
 /* garbage */
-['#cV','#sV','#dTo','#fV'].forEach(s=>$(s).innerHTML=opts(V,LS.get('v','大同')));
+['#cV','#sV','#dTo','#fV'].forEach(s=>{const d=LS.get('v','大同');$(s).innerHTML=V.map(v=>`<option value="${v}"${v===d?' selected':''}>${v}村</option>`).join('')});
 $('#sC').innerHTML=opts(CATS);
 
 
@@ -299,7 +300,7 @@ $('#pDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOS
 $('#pF').onsubmit=async ev=>{ev.preventDefault();await pushMine('play',{id:uid(),place:$('#pPlace').value.trim(),date:$('#pDate').value,time:$('#pTime').value,age:$('#pAge').value,act:$('#pAct').value,note:$('#pNote').value.trim(),by:me,at:Date.now()});$('#pF').reset();toast('揪團已發起')};
 async function renderPlay(){const today=new Date();today.setHours(0,0,0,0);const list=S.play.filter(p=>new Date(p.date+'T00:00')>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 const ids=[...new Set(list.flatMap(p=>[p.by,...S.playJoins.filter(j=>j.ev===p.id).map(j=>j.by)]))];if(user&&ids.length){try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=ps[i]?.name||'')}catch{}}
-const nm=i=>i===me?'你':'家長#'+String(i).slice(-4);
+const nm=i=>i===me?(nickOf(me)?nickOf(me)+'（你）':'你'):(nickOf(i)||'家長#'+String(i).slice(-4));
 $('#pList').innerHTML=list.map(p=>{const js=S.playJoins.filter(j=>j.ev===p.id),inn=js.some(j=>j.by===me),d=new Date(p.date+'T00:00');return`<div class="card"><div style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums">${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）${e(p.time)}</div><b>${e(p.place)}</b><div><span class="tag">${e(p.age)}</span> ${e(p.act)}</div>${p.note?`<div class="mut">${e(p.note)}</div>`:''}<div class="mut" style="margin-top:6px">發起：${e(nm(p.by))}${p.at?'・'+stamp(p.at):''}${js.length?`・要去：${js.map(j=>e(nm(j.by))).join('、')}`:''}</div>${p.by===me?'':inn?'<div class="tag" style="margin-top:8px">你已報名</div>':`<button data-join="${e(p.id)}" style="min-height:36px;margin-top:8px">我們也要去</button>`}${owner?`<button class="ghost" data-pdel="${e(p.id)}" style="min-height:36px;margin:8px 0 0 6px">刪除揪團</button>`:''}</div>`}).join('')||'<p class="mut">目前沒有揪團，發起第一團吧。</p>'}
 
 
@@ -347,17 +348,34 @@ const progOf=ref=>(S.progress||[]).filter(x=>x.ref===ref).sort((a,b)=>a.at-b.at)
 function progBox(ref){const ps=progOf(ref);if(!ps.length&&!owner)return'';return`<div class="prog">${ps.map(x=>`<div class="pg"><div><span class="adm">管理員進度</span> <span class="mut">${stamp(x.at)}</span>${owner?` <button class="ghost" data-pgdel="${e(x.id)}" style="min-height:28px;padding:0 8px;font-size:13px">刪除</button>`:''}</div><div>${e(x.text)}</div></div>`).join('')}${owner?`<form class="progF cmtF" data-ref="${e(ref)}"><input class="progIn" data-ref="p:${e(ref)}" maxlength="300" placeholder="回報處理進度，例：已轉給鄉公所建設課" aria-label="處理進度"><button>發布進度</button></form>`:''}</div>`}
 const addProg=(ref,text)=>put('progress',uid(),{ref,text,at:Date.now()});
 
+
+/* comment limits */
+const CM_GAP=30000,CM_DAY=10,NOTICE='為維護網站權益每30秒才能留言一次，每日可以輸入10次留言，請珍惜網路資源';
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return+d};
+const cmLS=()=>{const o=LS.get('cm_'+dayKey(),{});return typeof o==='object'&&o?o:{}};
+function cmtUsed(ref){const fromDb=(S.comments||[]).filter(c=>c.by===me&&c.ref===ref&&c.at>=dayStart()).length;return Math.max(fromDb,cmLS()[ref]?.n||0)}
+const cmtLeft=ref=>Math.max(0,CM_DAY-cmtUsed(ref));
+function cmtLast(ref){return Math.max(cmLS()[ref]?.t||0,...(S.comments||[]).filter(c=>c.by===me&&c.ref===ref).map(c=>c.at||0))}
+function showNotice(then){$('#dlgBox').innerHTML=`<div class="dlg"><div class="card"><h3>留言須知</h3><p style="font-size:17px;line-height:1.7">${NOTICE}</p><div style="display:flex;justify-content:flex-end"><button id="xKnow">我知道了</button></div></div></div>`;$('#xKnow').onclick=()=>{$('#dlgBox').innerHTML='';LS.set('cm_notice',dayKey());then&&then()};$('#xKnow').focus()}
+
+function cmtCheck(ref){if(cmtLeft(ref)<=0){toast('這則通報今天的 10 次留言已用完，明天再來');return false}const w=Math.ceil((CM_GAP-(Date.now()-cmtLast(ref)))/1000);if(w>0){toast('請再等 '+w+' 秒才能留言');return false}return true}
+
 /* comments */
 const expanded=new Set();
 const cmtsOf=ref=>(S.comments||[]).filter(c=>c.ref===ref).sort((a,b)=>a.at-b.at);
 const cmtN=ref=>{const n=cmtsOf(ref).length;return n?n+' 則留言':''};
-const who=i=>i===me?'你':'鄉親#'+String(i).slice(-4);
+const who=i=>i===me?(nickOf(me)?nickOf(me)+'（你）':'你'):(nickOf(i)||'鄉親#'+String(i).slice(-4));
 function cmtBox(ref){const cs=cmtsOf(ref),hid=expanded.has(ref)?0:Math.max(0,cs.length-3),sh=cs.slice(hid);
-return`<div class="cmts"><div class="mut" style="font-weight:700">留言${cs.length?'（'+cs.length+'）':''}</div>${hid?`<button class="ghost more" data-more="${e(ref)}">顯示更多（還有 ${hid} 則）</button>`:''}${sh.map(c=>`<div class="cm"><div><b>${e(who(c.by))}</b> <span class="mut">${stamp(c.at)}</span>${owner?` <button class="ghost" data-cdel="${e(c.id)}" style="min-height:28px;padding:0 8px;font-size:13px">刪除</button>`:''}</div><div>${e(c.text)}</div></div>`).join('')}${expanded.has(ref)&&cs.length>3?`<button class="ghost more" data-less="${e(ref)}">收合</button>`:''}<form class="cmtF" data-ref="${e(ref)}"><input class="cmtIn" data-ref="${e(ref)}" maxlength="200" placeholder="寫下留言…" aria-label="留言"><button>留言</button></form></div>`}
+return`<div class="cmts"><div class="mut" style="font-weight:700">留言${cs.length?'（'+cs.length+'）':''}</div>${hid?`<button class="ghost more" data-more="${e(ref)}">顯示更多（還有 ${hid} 則）</button>`:''}${sh.map(c=>`<div class="cm"><div><b>${e(who(c.by))}</b> <span class="mut">${stamp(c.at)}</span>${owner?` <button class="ghost" data-cdel="${e(c.id)}" style="min-height:28px;padding:0 8px;font-size:13px">刪除</button>`:''}</div><div>${e(c.text)}</div></div>`).join('')}${expanded.has(ref)&&cs.length>3?`<button class="ghost more" data-less="${e(ref)}">收合</button>`:''}<form class="cmtF" data-ref="${e(ref)}"><input class="cmtIn" data-ref="${e(ref)}" maxlength="200" placeholder="寫下留言…" aria-label="留言"><button>留言</button></form><div class="mut lim">${NOTICE}（這則通報今日還可留言 ${cmtLeft(ref)} 次）</div></div>`}
 function saveCmt(){const v={},f=document.activeElement;document.querySelectorAll('.cmtIn,.progIn').forEach(i=>{if(i.value)v[i.dataset.ref]=i.value});return{v,f:f?.matches?.('.cmtIn,.progIn')?f.dataset.ref:null,inCrash:!!f?.closest?.('#cList')}}
 function restoreCmt(k){document.querySelectorAll('.cmtIn,.progIn').forEach(i=>{if(k.v[i.dataset.ref])i.value=k.v[i.dataset.ref]});if(k.f){const i=document.querySelector((k.inCrash?'#cList ':'#fList ')+`input[data-ref="${CSS.escape(k.f)}"]`);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
 let nameBusy=false;async function fetchNames(){if(!user||nameBusy)return;const ids=[...new Set((S.comments||[]).map(c=>c.by))].filter(i=>i!==me&&!(i in names));if(!ids.length)return;nameBusy=true;try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=ps[i]?.name||'')}catch{ids.forEach(i=>names[i]='')}nameBusy=false;render()}
-document.addEventListener('submit',async ev=>{const pf=ev.target.closest('.progF');if(pf){ev.preventDefault();const i=pf.querySelector('input'),t=i.value.trim();if(!t)return;i.value='';try{await addProg(pf.dataset.ref,t.slice(0,300));document.querySelectorAll(`.progIn[data-ref="p:${CSS.escape(pf.dataset.ref)}"]`).forEach(x=>x.value='');toast('進度已發布')}catch{i.value=t}return}const f=ev.target.closest('.cmtF');if(!f)return;ev.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;const b=f.querySelector('button');b.disabled=true;try{await pushMine('comments',{id:uid(),ref:f.dataset.ref,text:t.slice(0,200),at:Date.now()});document.querySelectorAll(`.cmtIn[data-ref="${CSS.escape(f.dataset.ref)}"]`).forEach(x=>x.value='');render()}catch{}finally{b.disabled=false}});
+document.addEventListener('submit',async ev=>{const pf=ev.target.closest('.progF');if(pf){ev.preventDefault();const i=pf.querySelector('input'),t=i.value.trim();if(!t)return;i.value='';try{await addProg(pf.dataset.ref,t.slice(0,300));document.querySelectorAll(`.progIn[data-ref="p:${CSS.escape(pf.dataset.ref)}"]`).forEach(x=>x.value='');toast('進度已發布')}catch{i.value=t}return}const f=ev.target.closest('.cmtF');if(!f)return;ev.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;const rf=f.dataset.ref;if(!cmtCheck(rf))return;{const o=cmLS();o[rf]={n:cmtUsed(rf)+1,t:Date.now()};LS.set('cm_'+dayKey(),o)}const b=f.querySelector('button');b.disabled=true;try{await pushMine('comments',{id:uid(),ref:f.dataset.ref,text:t.slice(0,200),at:Date.now()});document.querySelectorAll(`.cmtIn[data-ref="${CSS.escape(f.dataset.ref)}"]`).forEach(x=>x.value='');render()}catch{}finally{b.disabled=false}});
+
+
+/* member */
+$('#mem').onclick=()=>{const cur=nickOf(me);dialog('會員資料',`<p class="mut" style="margin:6px 0">暱稱會顯示在你的留言和揪團上。你的會員編號：#${e(String(me).slice(-4))}</p><label for="xNick">暱稱（最多 20 字）</label><input id="xNick" maxlength="20" value="${e(cur)}" placeholder="例：大同阿偉"><p class="mut" style="margin:8px 0 0">會員資料存在這支手機的瀏覽器裡，換手機或清除瀏覽紀錄會變成新會員。</p>`,async()=>{const n=$('#xNick').value.trim().slice(0,20);if(!n){toast('請輸入暱稱');throw 0}await put('members',me,{nick:n,at:Date.now()});toast('暱稱已更新')});setTimeout(()=>$('#xNick')?.focus(),50)};
 
 /* shared */
 function dialog(title,body,save){$('#dlgBox').innerHTML=`<div class="dlg"><div class="card"><h3>${e(title)}</h3>${body}<div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="ghost" id="xNo">取消</button><button id="xOk">儲存</button></div></div></div>`;$('#xNo').onclick=()=>$('#dlgBox').innerHTML='';$('#xOk').onclick=async()=>{try{await save();$('#dlgBox').innerHTML='';toast('已儲存')}catch{}}}
@@ -366,7 +384,7 @@ if(d.more){expanded.add(d.more);render()}if(d.less){expanded.delete(d.less);rend
 if(d.ok){const s=S.shopSubs.find(x=>x.id===d.ok);await put('shops',s.id,{n:s.n,c:s.c,v:s.v,d:s.d,t:s.t})}if(d.no)put('subsDone',d.no,{at:Date.now()});
 if(d.st)put('orderStatus',d.oid,{st:d.st});
 if(d.pdel)adminSet('play',d.pdel,null);if(d.ftab){fTab=d.ftab;renderFix()}if(d.fst){upd(d.fid,{st:d.fst});addProg('repairs:'+d.fid,'狀態更新為「'+d.fst+'」').catch(()=>{})}if(d.pgdel)del('progress',d.pgdel);if(d.fdel)adminSet('repairs',d.fdel,null);if(d.plus&&!S.repairPlus.some(x=>x.rid===d.plus&&x.by===me))pushMine('repairPlus',{id:uid(),rid:d.plus});if(d.vdel){ev.preventDefault();del('videos',d.vdel)}if(d.join&&!S.playJoins.some(j=>j.ev===d.join&&j.by===me))pushMine('playJoins',{id:uid(),ev:d.join})});
-function render(){const recent=S.accidents.filter(a=>Date.now()-a.at<864e5).sort((a,b)=>b.at-a.at);const keep=saveCmt();$('#cList').innerHTML=recent.map(a=>crashCard(a,1)).join('')||'<p class="mut">24 小時內沒有通報，行車平安。</p>';$('#homeCrash').innerHTML=recent.slice(0,2).map(a=>crashCard(a,0)).join('')||'<p class="mut">目前沒有車禍通報。</p>';$('#crashN').textContent=recent.length?recent.length+' 則通報':'附近即時狀況';
+function render(){const recent=S.accidents.filter(a=>Date.now()-a.at<864e5).sort((a,b)=>b.at-a.at);const keep=saveCmt();$('#cList').innerHTML=recent.map(a=>crashCard(a,1)).join('')||'<p class="mut">24 小時內沒有通報，行車平安。</p>';$('#homeCrash').innerHTML=recent.slice(0,2).map(a=>crashCard(a,0)).join('')||'<p class="mut">目前沒有事件通報。</p>';$('#crashN').textContent=recent.length?recent.length+' 則通報':'附近即時狀況';
 $('#hCrash').textContent=recent.length;$('#hFix').textContent=(S.repairs||[]).filter(r=>r.st!=='已修好').length;renderPeople();renderShops();renderOrders();renderPlay();renderInv();renderAbout();renderFix();restoreCmt(keep);fetchNames()}
 function show(){const v=(location.hash||'#home').slice(1);const ok=[...document.querySelectorAll('[data-v]')].some(s=>s.dataset.v===v)?v:'home';document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==ok);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));scrollTo(0,0)}
 
@@ -382,7 +400,7 @@ const sub=(col,map,q)=>(q||db.collection(col)).onSnapshot(sn=>{const a=sn.docs.m
 const recent=col=>db.collection(col).orderBy('at','desc').limit(300);
 adminSubs=()=>{if(adminOn)return;adminOn=true;sub('orders',0,recent('orders'));sub('shopSubs');sub('repairTel')};
 auth.onAuthStateChanged(u=>{if(!u){auth.signInAnonymously().catch(()=>toast('連線失敗，請重新整理'));return}me=u.uid;const adm=!u.isAnonymous;if(adm!==owner)setAdmin(adm);if(adm)adminSubs();
-if(!started){started=true;sub('accidents',0,recent('accidents'));sub('shops');sub('play',0,recent('play'));sub('playJoins');sub('repairPlus');sub('comments',0,recent('comments').limit(1000));sub('progress');sub('officials',1);sub('invoice',1);sub('about',1);sub('videos');sub('repairs',0,recent('repairs'));sub('orderStatus',1);sub('subsDone',1)}render()});
+if(!started){started=true;sub('accidents',0,recent('accidents'));sub('shops');sub('play',0,recent('play'));sub('playJoins');sub('repairPlus');sub('comments',0,recent('comments').limit(1000));sub('progress');sub('officials',1);sub('members',1);sub('invoice',1);sub('about',1);sub('videos');sub('repairs',0,recent('repairs'));sub('orderStatus',1);sub('subsDone',1)}render()});
 })();
 }
 </script>
